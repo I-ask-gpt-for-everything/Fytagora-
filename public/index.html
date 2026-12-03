@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fytagora | Nursery Campaign Studio</title>
+<link rel="stylesheet" href="./styles.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside class="rail">
+ <div class="brand"><span class="brandmark" aria-hidden="true">f</span><div><div class="brandname">Fytagora</div><p class="small">Campaign studio</p></div></div>
+ <nav aria-label="Workspace">
+  <button class="nav" data-page="home"><span class="icon" aria-hidden="true">▦</span> Overview</button>
+  <button class="nav" data-page="campaigns"><span class="icon" aria-hidden="true">✉</span> Campaigns</button>
+  <button class="nav" data-page="catalog"><span class="icon" aria-hidden="true">▤</span> Weekly catalog</button>
+  <button class="nav" data-page="buyers"><span class="icon" aria-hidden="true">◇</span> Buyer groups</button>
+  <button class="nav" data-page="requests"><span class="icon" aria-hidden="true">▣</span> Buyer requests <span class="nav-count" id="request-count" hidden></span></button>
+ </nav>
+ <div class="railfoot"><div class="avatar" aria-hidden="true">EK</div><div><strong>Eleni K.</strong><p class="small">Nursery marketing</p></div></div>
+</aside>
+<main class="main">
+ <header class="bar"><strong id="crumb">Overview</strong><div class="bar-right"><span class="demo">Demo workspace</span><button class="btn outline" data-action="new">+ New campaign</button></div></header>
+ <div class="wrap" id="screen"></div>
+</main>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<div role="status" class="notice" id="notice" hidden></div>
+
+</body>
+</html>

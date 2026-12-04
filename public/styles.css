@@ -3,3 +3,38 @@
 @media(max-width:1080px){.shell{grid-template-columns:174px minmax(0,1fr)}.rail{padding-inline:10px}.editor{grid-template-columns:minmax(240px,.85fr) minmax(280px,1fr);gap:13px}.dash-bottom{gap:17px}.bar,.wrap{padding-inline:24px}}@media(max-width:800px){.shell{display:block}.rail{height:auto;position:static;padding:12px}.rail nav{display:flex;margin-top:12px;flex-wrap:wrap}.nav{width:auto;padding:6px 9px}.railfoot{display:none}.bar{height:55px}.hero{grid-template-columns:1fr 1fr}.hero-copy{padding:22px}.hero h2{font-size:clamp(2.4rem,6vw,3.9rem)}}@media(max-width:600px){.hero,.editor,.dash-bottom{grid-template-columns:1fr}.hero-art{min-height:170px;grid-row:1}.hero{min-height:unset}.wrap{padding:23px 14px 40px}.bar{padding:0 14px}.bar-right .btn{display:none}.page-title{align-items:start;flex-direction:column}.row{gap:7px}.row h3{font-size:.94rem}.catalog-head{padding:21px;min-height:230px}.preview{padding:9px}.panel{padding:13px}}
 
 .nav-count{margin-left:auto;min-width:23px;text-align:center;border-radius:20px;padding:2px 6px;background:#d4d9ff;color:#292d4e;font-weight:700;font-size:.8rem}.nav-count[hidden]{display:none}
+
+.editor > .panel { container-type: inline-size; }
+.plant-offer-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 196px;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-top: 1px solid var(--edge);
+}
+.plant-offer-row .pick { border: 0; padding: 0; }
+.plant-offer-row .pick input { flex-shrink: 0; }
+.plant-offer-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.plant-offer-fields label { display: grid; min-width: 0; gap: 3px; color: var(--muted); font-size: .8rem; }
+.plant-offer-fields input {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 7px;
+  border: 1px solid #d6d8e5;
+  border-radius: 6px;
+  background: #fafaff;
+  color: var(--ink);
+  font-size: .9rem;
+}
+.plant-offer-fields input:invalid { border-color: #ad4b53; }
+.email-table span { text-align: right; }
+
+@container (max-width: 390px) {
+  .plant-offer-row { grid-template-columns: minmax(0, 1fr); }
+  .plant-offer-fields { padding-inline-start: 27px; }
+}

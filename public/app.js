@@ -103,26 +103,27 @@ const copy = {
 
 function campaign(id, type, status, when, overrides = {}) {
   const { label, icon, hint, el, ...content } = templates[type];
-  return { id, type, status, when, lang: "en", audience: groups[0].name, ...structuredClone(content), ...overrides };
+  /* Buyers are Greek, so campaigns start in Greek. */
+  return { id, type, status, when, lang: "el", audience: groups[0].name, ...structuredClone(content), ...structuredClone(el), ...overrides };
 }
 
 const sampleCampaigns = [
   campaign(1, "weekly", "Prepared", "7–11 Dec"),
   campaign(2, "offer", "Draft", "3 Dec"),
   campaign(3, "showcase", "Sent", "27 Nov", { audience: "Design studios" }),
-  campaign(4, "weekly", "Sent", "23 Nov", { title: "November availability", subject: "November wholesale availability" })
+  campaign(4, "weekly", "Sent", "23 Nov", { title: "Διαθεσιμότητα Νοεμβρίου", subject: "Διαθεσιμότητα χονδρικής Νοεμβρίου" })
 ];
 
 const sampleRequests = [
-  { id: "s1", buyer: "Attica Garden Studio", plant: "lav", quantity: 60, date: "", source: "November availability", sourceId: 4, received: "24 Nov", handled: false },
-  { id: "s2", buyer: "Kifisia Garden Centre", plant: "oli", quantity: 12, date: "2026-12-15", source: "November availability", sourceId: 4, received: "25 Nov", handled: false },
-  { id: "s3", buyer: "Lithos Landscapes", plant: "ros", quantity: 40, date: "", source: "Plants for a sunny border", sourceId: 3, received: "28 Nov", handled: true }
+  { id: "s1", buyer: "Attica Garden Studio", plant: "lav", quantity: 60, date: "", source: "Διαθεσιμότητα Νοεμβρίου", sourceId: 4, received: "24 Nov", handled: false },
+  { id: "s2", buyer: "Kifisia Garden Centre", plant: "oli", quantity: 12, date: "2026-12-15", source: "Διαθεσιμότητα Νοεμβρίου", sourceId: 4, received: "25 Nov", handled: false },
+  { id: "s3", buyer: "Lithos Landscapes", plant: "ros", quantity: 40, date: "", source: "Φυτά για ηλιόλουστο παρτέρι", sourceId: 3, received: "28 Nov", handled: true }
 ];
 
 /* ---------- Storage (this browser only) ---------- */
 
-const campaignKey = "fytagora-campaigns-v3";
-const requestKey = "fytagora-requests-v3";
+const campaignKey = "fytagora-campaigns-v4";
+const requestKey = "fytagora-requests-v4";
 const plantKey = "fytagora-plants-v1";
 
 function readDemoList(key, fallback) {
@@ -137,8 +138,8 @@ function readDemoList(key, fallback) {
 function sourceText(c, field) {
   const t = templates[c.type];
   const value = c[field];
-  if (!t || (c.lang || "en") === catalogLang) return value;
-  const stock = (c.lang || "en") === "el" ? t.el?.[field] : t[field];
+  if (!t || (c.lang || "el") === catalogLang) return value;
+  const stock = (c.lang || "el") === "el" ? t.el?.[field] : t[field];
   if (value !== stock) return value;
   return catalogLang === "el" ? (t.el?.[field] ?? value) : t[field];
 }
@@ -166,7 +167,7 @@ let device = "desktop";
 let category = "All";
 let requestTab = "open";
 let catalogCampaign = null;
-let catalogLang = "en";
+let catalogLang = "el";
 let returnPage = "home";
 let messageTimer;
 let lastRequestTrigger = null;
@@ -223,7 +224,7 @@ const groupNamed = name => groups.find(g => g.name === name) || groups[0];
 const money = { en: new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }), el: new Intl.NumberFormat("el-GR", { style: "currency", currency: "EUR" }) };
 const count = new Intl.NumberFormat("en-IE");
 const plantName = (p, lang = "en") => (lang === "el" && p.el ? p.el : p.name);
-const buyerLang = () => (page === "catalog" ? catalogLang : active()?.lang || "en");
+const buyerLang = () => (page === "catalog" ? catalogLang : active()?.lang || "el");
 
 function plantOffer(c, id) {
   const plant = getPlant(id);
@@ -347,7 +348,7 @@ function campaignList(items) {
     const replies = requestsFor(c).length;
     return '<li><button type="button" class="row" data-action="edit" data-id="' + c.id + '">'
       + '<span class="row-icon">' + icon(templates[c.type].icon) + '</span>'
-      + '<span class="row-main"><strong>' + safe(c.title) + '</strong><span>' + safe(templates[c.type].label) + ', ' + (c.sentOn ? "sent " + safe(c.sentOn) : safe(c.when)) + (isSent(c) ? ', to ' + safe(c.audience.toLowerCase()) : "") + (c.lang === "el" ? ", in Greek" : "") + '</span></span>'
+      + '<span class="row-main"><strong>' + safe(c.title) + '</strong><span>' + safe(templates[c.type].label) + ', ' + (c.sentOn ? "sent " + safe(c.sentOn) : safe(c.when)) + (isSent(c) ? ', to ' + safe(c.audience.toLowerCase()) : "") + (c.lang === "en" ? ", in English" : "") + '</span></span>'
       + (replies ? '<span class="replies">' + replies + (replies === 1 ? " request" : " requests") + '</span>' : '<span></span>')
       + badge(c.status) + icon("next") + '</button></li>';
   }).join("") + '</ul>';
@@ -478,7 +479,7 @@ function catalogPage() {
   const title = source ? sourceText(source, "title") : T.catTitle;
   const intro = source ? sourceText(source, "intro") : T.catIntro;
   return '<header class="shop-head" lang="' + catalogLang + '"><div class="shop-brand"><svg class="brandmark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20"/><path d="M12 29c3-9 8-15 17-18-1 9-6 15-15 17m-2 1 9-10" /></svg><span>' + T.nursery + '</span></div>'
-    + '<div class="shop-right"><span class="shop-where">' + T.where + '</span><div class="seg lang" role="group" aria-label="Language"><button type="button" data-action="catalog-lang" data-id="en" aria-pressed="' + (catalogLang === "en") + '" lang="en">EN</button><button type="button" data-action="catalog-lang" data-id="el" aria-pressed="' + (catalogLang === "el") + '" lang="el">ΕΛ</button></div></div></header>'
+    + '<div class="shop-right"><span class="shop-where">' + T.where + '</span><div class="seg lang" role="group" aria-label="Language"><button type="button" data-action="catalog-lang" data-id="el" aria-pressed="' + (catalogLang === "el") + '" lang="el">ΕΛ</button><button type="button" data-action="catalog-lang" data-id="en" aria-pressed="' + (catalogLang === "en") + '" lang="en">EN</button></div></div></header>'
     + '<div lang="' + catalogLang + '"><section class="shop-hero"><h1>' + safe(title) + '</h1><p>' + safe(intro) + '</p></section>'
     + '<div class="shop-tools"><div class="filters" role="group" aria-label="' + T.catLabel + '">' + filters + '</div><p class="shop-count">' + T.plantsN(shown.length) + '</p></div>'
     + '<ul class="stock-list">' + rows + '</ul>'
@@ -490,7 +491,7 @@ function catalogPage() {
 function howPage() {
   const steps = [
     ["Prepare", "Keep <b>Plants</b> up to date with stock, photos and list prices. Open this week’s catalog, choose what to show and in what order, and adjust prices for this email if you need to."],
-    ["Review", "Check the email as buyers will see it, on a computer and on a phone, in English or Greek."],
+    ["Review", "Check the email as buyers will see it, on a computer and on a phone, in Greek or English."],
     ["Send", "Pick a buyer group and send. In the live version an email service such as Brevo or Mailchimp delivers it from Fytagora’s own address."],
     ["Requests", "Buyers ask for plants from the email or the catalog. Each request lands in <b>Buyer requests</b>, tagged with the campaign it came from."]
   ];
@@ -498,7 +499,7 @@ function howPage() {
     + '<section class="how-path card"><h2>The weekly path</h2><ol class="how-steps">' + steps.map(([name, text], i) => '<li><span class="stone' + (i < 3 ? " done" : "") + '">' + (i < 3 ? icon("check") : "") + '</span><div><h3>' + name + '</h3><p>' + text + '</p></div></li>').join("") + '</ol></section>'
     + '<div class="how-grid">'
     + '<section class="card"><h2>Two sides of one app</h2><div class="sides"><div><h3>' + icon("home") + 'The studio</h3><p>For the nursery team. Plants, campaigns, buyer groups and requests. In the live version it sits behind a sign-in.</p></div>'
-    + '<div><h3>' + icon("eye") + 'The buyer catalog</h3><p>A public web page with what is ready this week, with photos, pot sizes, stock and prices, in English or Greek. Buyers open it from the email without an account. The same link can go on the website, Viber or WhatsApp. Stock and prices come straight from <b>Plants</b>, so it is never out of date.</p></div></div></section>'
+    + '<div><h3>' + icon("eye") + 'The buyer catalog</h3><p>A public web page with what is ready this week, with photos, pot sizes, stock and prices, in Greek or English. Buyers open it from the email without an account. The same link can go on the website, Viber or WhatsApp. Stock and prices come straight from <b>Plants</b>, so it is never out of date.</p></div></div></section>'
     + '<section class="card"><h2>How orders come in</h2><ol class="flow">'
     + '<li>A buyer taps <b>Request</b> on a plant, in the email or the catalog.</li>'
     + '<li>They fill in company, how many pots and a delivery date. No account needed.</li>'
@@ -513,7 +514,7 @@ function howPage() {
 /* ---------- Editor ---------- */
 
 function renderedEmail(c) {
-  const lang = c.lang || "en";
+  const lang = c.lang || "el";
   const T = copy[lang];
   const rows = idsOf(c).map(id => {
     const p = plantOffer(c, id);
@@ -556,7 +557,7 @@ function editorPage() {
   let left;
   if (readonly) {
     const replies = requestsFor(c);
-    left = '<section class="card"><h2>Sent to ' + safe(c.audience.toLowerCase()) + '</h2><p>' + groupNamed(c.audience).count + ' buyers received this campaign' + (c.lang === "el" ? ", in Greek" : "") + '.</p>'
+    left = '<section class="card"><h2>Sent to ' + safe(c.audience.toLowerCase()) + '</h2><p>' + groupNamed(c.audience).count + ' buyers received this campaign' + (c.lang === "en" ? ", in English" : "") + '.</p>'
       + '<div class="sent-replies"><h3>' + (replies.length ? replies.length + (replies.length === 1 ? " request" : " requests") + " so far" : "No requests yet") + '</h3>'
       + (replies.length ? '<ul class="req-list compact">' + replies.map(r => '<li><div><strong>' + safe(r.buyer) + '</strong><span class="req-what">' + count.format(r.quantity) + ' × ' + safe(getPlant(r.plant)?.name || "Plant") + '</span></div>' + badge(r.handled ? "Handled" : "Needs follow-up") + '</li>').join("") + '</ul>' + button("Open buyer requests", "go", "ghost", "requests") : '<p class="empty-note">Requests from this email will show up here and in buyer requests.</p>')
       + '</div></section>';
@@ -564,11 +565,11 @@ function editorPage() {
     left = '<section class="card">'
       + '<h2>Message</h2>'
       + '<div class="field"><span id="lang-label">Language buyers see</span><div class="seg" role="group" aria-labelledby="lang-label">'
-      + '<button type="button" data-action="lang" data-id="en" aria-pressed="' + (c.lang !== "el") + '">English</button>'
-      + '<button type="button" data-action="lang" data-id="el" aria-pressed="' + (c.lang === "el") + '" lang="el">Ελληνικά</button></div></div>'
-      + '<label class="field"><span>Subject line</span><input maxlength="120" data-field="subject" value="' + safe(c.subject) + '" lang="' + (c.lang || "en") + '"></label>'
-      + '<label class="field"><span>Headline on the photo</span><input maxlength="72" data-field="title" value="' + safe(c.title) + '" lang="' + (c.lang || "en") + '"></label>'
-      + '<label class="field"><span>Opening note</span><textarea maxlength="420" rows="3" data-field="intro" lang="' + (c.lang || "en") + '">' + safe(c.intro) + '</textarea></label>'
+      + '<button type="button" data-action="lang" data-id="el" aria-pressed="' + (c.lang !== "en") + '" lang="el">Ελληνικά</button>'
+      + '<button type="button" data-action="lang" data-id="en" aria-pressed="' + (c.lang === "en") + '">English</button></div></div>'
+      + '<label class="field"><span>Subject line</span><input maxlength="120" data-field="subject" value="' + safe(c.subject) + '" lang="' + (c.lang || "el") + '"></label>'
+      + '<label class="field"><span>Headline on the photo</span><input maxlength="72" data-field="title" value="' + safe(c.title) + '" lang="' + (c.lang || "el") + '"></label>'
+      + '<label class="field"><span>Opening note</span><textarea maxlength="420" rows="3" data-field="intro" lang="' + (c.lang || "el") + '">' + safe(c.intro) + '</textarea></label>'
       + '<div class="field"><span id="cover-label">Cover</span><div class="seg" role="group" aria-labelledby="cover-label">'
       + '<button type="button" data-action="layout" data-id="photo" aria-pressed="' + (c.layout !== "compact") + '">Full photo</button>'
       + '<button type="button" data-action="layout" data-id="compact" aria-pressed="' + (c.layout === "compact") + '">Tinted</button></div></div>'
@@ -632,7 +633,7 @@ function go(next) {
 }
 function openCatalog(fromCampaign) {
   catalogCampaign = fromCampaign;
-  catalogLang = fromCampaign?.lang || "en";
+  catalogLang = fromCampaign?.lang || "el";
   category = "All";
   if (modal.open) modal.close();
   go("catalog");
@@ -660,7 +661,7 @@ function reviewDialog() {
   if (!c.subject.trim() || !c.title.trim() || !ids.length) { notify("Add a subject, a headline and at least one plant before sending."); return; }
   const priced = ids.filter(id => plantOffer(c, id).priceCents !== null).length;
   openDialog('<form id="send-form" method="dialog"><h2 id="modal-title">Send this campaign</h2>'
-    + '<div class="sum"><span>Subject</span><strong>' + safe(c.subject) + '</strong><span>' + ids.length + ' plants, ' + priced + ' with a price' + (priced < ids.length ? ", the rest show “Ask for price”" : "") + (c.lang === "el" ? ". In Greek." : "") + '</span></div>'
+    + '<div class="sum"><span>Subject</span><strong>' + safe(c.subject) + '</strong><span>' + ids.length + ' plants, ' + priced + ' with a price' + (priced < ids.length ? ", the rest show “Ask for price”" : "") + (c.lang === "en" ? ". In English." : "") + '</span></div>'
     + '<fieldset class="audience"><legend>Who gets it</legend>' + groups.map((g, i) => '<label class="aud"><input type="radio" name="audience" value="' + i + '"' + (g.name === c.audience ? " checked" : "") + '><span><strong>' + g.name + '</strong><span>' + g.description + '</span></span><b>' + g.count + '</b></label>').join("") + '</fieldset>'
     + '<p class="fine">This demo records the send but no email leaves the browser.</p>'
     + '<div class="actions">' + button("Cancel", "close", "ghost") + '<button type="submit" class="btn primary" id="send-btn">' + icon("send") + '<span>Send to ' + groupNamed(c.audience).count + ' buyers</span></button></div></form>');
@@ -715,7 +716,7 @@ function move(id, delta) {
 }
 
 function switchLanguage(c, lang) {
-  const from = c.lang || "en";
+  const from = c.lang || "el";
   if (from === lang) return;
   const t = templates[c.type];
   const text = l => (l === "el" ? t.el : t);

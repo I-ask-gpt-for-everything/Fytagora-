@@ -10,9 +10,9 @@ Open `public/index.html` in a browser. To preview it over HTTP, run `python -m h
 
 The demo follows one weekly loop: prepare the catalog, send it, buyers ask for plants, and the nursery follows up. **How it works** in the side bar explains the loop, how orders come in, and what a live version needs.
 
-1. On **This week**, choose **Review and send**. Change the headline, set a price, reorder or remove a plant, and switch the preview to **Phone**. Under **Language buyers see**, choose **Ελληνικά** to send the email and catalog in Greek.
+1. On **This week**, choose **Review and send**. Change the headline, set a price, reorder or remove a plant, and switch the preview to **Phone**. Buyer-facing text is in Greek by default; under **Language buyers see**, choose **English** for English-speaking buyers.
 2. Choose **Review and send**, pick a buyer group, and send. Sending is simulated.
-3. In the confirmation, choose **Open it as a buyer**. Use **Request** on any plant and send the request. The catalog has an EN / ΕΛ switch.
+3. In the confirmation, choose **Open it as a buyer**. Use **Request** on any plant and send the request. The catalog has a ΕΛ / EN switch.
 4. Choose **See it in the studio**, then **Mark handled**.
 5. On **Plants**, add a plant with a photo, change stock or list price, or remove a plant from stock and restore it. Campaigns and the buyer catalog use this list.
 

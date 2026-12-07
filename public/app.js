@@ -2,14 +2,22 @@
 
 /* ---------- Sample nursery data ---------- */
 
-const plants = [
-  { id: "lav", name: "French lavender", species: "Lavandula dentata", size: "2 L", qty: 300, category: "Aromatics" },
-  { id: "ros", name: "Upright rosemary", species: "Salvia rosmarinus", size: "2 L", qty: 180, category: "Aromatics" },
-  { id: "san", name: "Cotton lavender", species: "Santolina chamaecyparissus", size: "1 L", qty: 240, category: "Aromatics" },
-  { id: "cis", name: "Sage-leaved rockrose", species: "Cistus salviifolius", size: "2 L", qty: 96, category: "Shrubs" },
-  { id: "myr", name: "Common myrtle", species: "Myrtus communis", size: "3 L", qty: 72, category: "Shrubs" },
-  { id: "oli", name: "Olive", species: "Olea europaea", size: "5 L", qty: 48, category: "Trees" }
-];
+const samplePlants = [
+  { id: "lav", name: "French lavender", el: "Γαλλική λεβάντα", species: "Lavandula dentata", size: "2 L", qty: 300, category: "Aromatics", priceCents: 420,
+    credit: ["RedrumCarol", "CC BY-SA 4.0", "Lavandula_dentata_L_-_Brazil_-_2024.jpg"] },
+  { id: "ros", name: "Upright rosemary", el: "Όρθιο δεντρολίβανο", species: "Salvia rosmarinus", size: "2 L", qty: 180, category: "Aromatics", priceCents: 390,
+    credit: ["Christian Ferrer", "CC BY 4.0", "Rosmarinus_officinalis_in_Vieussan.jpg"] },
+  { id: "san", name: "Cotton lavender", el: "Σαντολίνα", species: "Santolina chamaecyparissus", size: "1 L", qty: 240, category: "Aromatics", priceCents: 310,
+    credit: ["David J. Stang", "CC BY-SA 4.0", "Santolina_chamaecyparissus_7zz.jpg"] },
+  { id: "cis", name: "Sage-leaved rockrose", el: "Λαδανιά φασκομηλόφυλλη", species: "Cistus salviifolius", size: "2 L", qty: 96, category: "Shrubs", priceCents: null,
+    credit: ["Hans Hillewaert", "CC BY-SA 3.0", "Cistus_salviifolius_(plant).jpg"] },
+  { id: "myr", name: "Common myrtle", el: "Μυρτιά", species: "Myrtus communis", size: "3 L", qty: 72, category: "Shrubs", priceCents: null,
+    credit: ["unknown author", "public domain", "Myrtus_communis.jpg"] },
+  { id: "oli", name: "Olive", el: "Ελιά", species: "Olea europaea", size: "5 L", qty: 48, category: "Trees", priceCents: 1850,
+    credit: ["Olivepaktehi", "CC BY-SA 4.0", "Flowering_in_pot_tehi_pakistan.jpg"] }
+].map(p => ({ ...p, photo: "./assets/plants/" + p.id + ".jpg" }));
+
+const categories = ["Aromatics", "Shrubs", "Trees", "Perennials", "Grasses", "Climbers"];
 
 const groups = [
   { name: "All wholesale buyers", count: 84, description: "Everyone subscribed to wholesale updates." },
@@ -23,45 +31,99 @@ const templates = {
     label: "Weekly catalog", icon: "list", hint: "Everything ready to dispatch this week",
     title: "Ready this week", subject: "This week at Fytagora | Wholesale availability",
     intro: "See what’s ready for upcoming projects and retail orders. Reply to talk through quantities or delivery.",
-    layout: "photo", ids: plants.map(p => p.id)
+    layout: "photo", ids: samplePlants.map(p => p.id),
+    el: { title: "Έτοιμα αυτή την εβδομάδα", subject: "Αυτή την εβδομάδα στη Fytagora | Διαθεσιμότητα χονδρικής",
+      intro: "Δείτε τι είναι έτοιμο για τα επόμενα έργα και τις παραγγελίες λιανικής. Απαντήστε σε αυτό το email για ποσότητες ή παράδοση." }
   },
   offer: {
     label: "Quick offer", icon: "spark", hint: "One batch, new arrival or short-notice deal",
     title: "French lavender is ready", subject: "Fresh batch | French lavender in 2 L pots",
     intro: "This batch is ready for dispatch. Tell us how many you need and when you’d like them.",
-    layout: "compact", ids: ["lav"]
+    layout: "compact", ids: ["lav"],
+    el: { title: "Η γαλλική λεβάντα είναι έτοιμη", subject: "Νέα παρτίδα | Γαλλική λεβάντα σε γλάστρα 2 L",
+      intro: "Η παρτίδα είναι έτοιμη για αποστολή. Πείτε μας πόσες γλάστρες χρειάζεστε και πότε τις θέλετε." }
   },
   showcase: {
     label: "Plant showcase", icon: "flower", hint: "A planting idea for a season or project",
     title: "Plants for a sunny border", subject: "Three plants for dry, sunny borders",
     intro: "Three textures for an exposed planting: purple lavender spikes, upright rosemary, and silvery santolina foliage.",
-    layout: "photo", ids: ["lav", "ros", "san"]
+    layout: "photo", ids: ["lav", "ros", "san"],
+    el: { title: "Φυτά για ηλιόλουστο παρτέρι", subject: "Τρία φυτά για ξηρά, ηλιόλουστα παρτέρια",
+      intro: "Τρεις υφές για μια εκτεθειμένη φύτευση: μωβ στάχυα λεβάντας, όρθιο δεντρολίβανο και το ασημί φύλλωμα της σαντολίνας." }
+  }
+};
+
+/* Words buyers see: the email, the catalog and the request form. */
+const copy = {
+  en: {
+    nursery: "Fytagora Nursery", from: "From", subject: "Subject", ask: "Ask for price",
+    potReady: (size, n) => size + " pot, " + n + " ready",
+    viewCatalog: "View the full catalog", requestPlants: "Request plants",
+    emailFoot: "Questions about delivery? Reply to this email or call us on 210 000 0000.",
+    noSubject: "No subject yet", addHeadline: "Add a headline", addPlants: "Add plants to show them here.",
+    where: "Wholesale, Attica", catTitle: "Ready this week",
+    catIntro: "Everything ready for dispatch this week. Ask for the quantities you need and we’ll confirm price and delivery.",
+    cats: { All: "All", Aromatics: "Aromatics", Shrubs: "Shrubs", Trees: "Trees", Perennials: "Perennials", Grasses: "Grasses", Climbers: "Climbers" },
+    catLabel: "Plant category",
+    plantsN: n => n + (n === 1 ? " plant" : " plants"), pot: "Pot", ready: "Ready", perPot: "Per pot",
+    request: "Request", soldOut: "Sold out this week",
+    shopFoot: "Prices exclude VAT and delivery. Quantities change during the week; we confirm every request by phone or email.",
+    photos: "Plant photos from Wikimedia Commons:", by: "by",
+    formTitle: "Ask for plants", formLead: "Tell Fytagora what you need. They confirm price and delivery within a working day.",
+    company: "Company", plant: "Plant", howMany: "How many pots", deliveryBy: "Delivery by", optional: "optional",
+    cancel: "Cancel", send: "Send request",
+    errCompany: "Add your company name so Fytagora knows who to reply to.",
+    errQty: max => "Enter a whole number of pots between 1 and " + max + ", the amount ready this week.",
+    sentTitle: "Request sent", sentBody: (q, plant, buyer) => q + " × " + plant + " for " + buyer + ". Fytagora will be in touch to confirm.",
+    keep: "Keep browsing", none: "No plants in stock to request right now."
+  },
+  el: {
+    nursery: "Φυτώριο Fytagora", from: "Από", subject: "Θέμα", ask: "Ρωτήστε για τιμή",
+    potReady: (size, n) => "γλάστρα " + size + ", " + n + " διαθέσιμα",
+    viewCatalog: "Δείτε όλο τον κατάλογο", requestPlants: "Ζητήστε φυτά",
+    emailFoot: "Ερωτήσεις για την παράδοση; Απαντήστε σε αυτό το email ή καλέστε μας στο 210 000 0000.",
+    noSubject: "Χωρίς θέμα ακόμα", addHeadline: "Προσθέστε τίτλο", addPlants: "Προσθέστε φυτά για να εμφανιστούν εδώ.",
+    where: "Χονδρική, Αττική", catTitle: "Έτοιμα αυτή την εβδομάδα",
+    catIntro: "Ό,τι είναι έτοιμο για αποστολή αυτή την εβδομάδα. Ζητήστε τις ποσότητες που χρειάζεστε και θα σας επιβεβαιώσουμε τιμή και παράδοση.",
+    cats: { All: "Όλα", Aromatics: "Αρωματικά", Shrubs: "Θάμνοι", Trees: "Δέντρα", Perennials: "Πολυετή", Grasses: "Αγρωστώδη", Climbers: "Αναρριχώμενα" },
+    catLabel: "Κατηγορία φυτών",
+    plantsN: n => n + (n === 1 ? " φυτό" : " φυτά"), pot: "Γλάστρα", ready: "Διαθέσιμα", perPot: "Ανά γλάστρα",
+    request: "Ζητήστε", soldOut: "Εξαντλήθηκε αυτή την εβδομάδα",
+    shopFoot: "Οι τιμές δεν περιλαμβάνουν ΦΠΑ και μεταφορικά. Οι ποσότητες αλλάζουν μέσα στην εβδομάδα· επιβεβαιώνουμε κάθε αίτημα τηλεφωνικά ή με email.",
+    photos: "Φωτογραφίες φυτών από το Wikimedia Commons:", by: "από",
+    formTitle: "Ζητήστε φυτά", formLead: "Πείτε στη Fytagora τι χρειάζεστε. Θα σας επιβεβαιώσουν τιμή και παράδοση μέσα σε μία εργάσιμη.",
+    company: "Επιχείρηση", plant: "Φυτό", howMany: "Πόσες γλάστρες", deliveryBy: "Παράδοση έως", optional: "προαιρετικό",
+    cancel: "Άκυρο", send: "Αποστολή αιτήματος",
+    errCompany: "Γράψτε το όνομα της επιχείρησής σας για να ξέρει η Fytagora σε ποιον να απαντήσει.",
+    errQty: max => "Γράψτε έναν ακέραιο αριθμό γλαστρών από 1 έως " + max + ", όσες είναι διαθέσιμες αυτή την εβδομάδα.",
+    sentTitle: "Το αίτημα στάλθηκε", sentBody: (q, plant, buyer) => q + " × " + plant + " για " + buyer + ". Η Fytagora θα επικοινωνήσει μαζί σας για επιβεβαίωση.",
+    keep: "Συνέχεια", none: "Δεν υπάρχουν διαθέσιμα φυτά αυτή τη στιγμή."
   }
 };
 
 function campaign(id, type, status, when, overrides = {}) {
-  return { id, type, status, when, audience: groups[0].name, ...structuredClone(templates[type]), ...overrides };
+  const { label, icon, hint, el, ...content } = templates[type];
+  return { id, type, status, when, lang: "en", audience: groups[0].name, ...structuredClone(content), ...overrides };
 }
 
 const sampleCampaigns = [
-  campaign(1, "weekly", "Prepared", "7–11 Dec", {
-    plantOffers: { lav: { priceCents: 420 }, ros: { priceCents: 390 }, san: { priceCents: 310 }, oli: { priceCents: 1850 } }
-  }),
+  campaign(1, "weekly", "Prepared", "7–11 Dec"),
   campaign(2, "offer", "Draft", "3 Dec"),
   campaign(3, "showcase", "Sent", "27 Nov", { audience: "Design studios" }),
   campaign(4, "weekly", "Sent", "23 Nov", { title: "November availability", subject: "November wholesale availability" })
 ];
 
 const sampleRequests = [
-  { id: "s1", buyer: "Attica Garden Studio", plant: "lav", quantity: 60, date: "", source: "November availability", received: "24 Nov", handled: false },
-  { id: "s2", buyer: "Kifisia Garden Centre", plant: "oli", quantity: 12, date: "2026-12-15", source: "November availability", received: "25 Nov", handled: false },
-  { id: "s3", buyer: "Lithos Landscapes", plant: "ros", quantity: 40, date: "", source: "Plants for a sunny border", received: "28 Nov", handled: true }
+  { id: "s1", buyer: "Attica Garden Studio", plant: "lav", quantity: 60, date: "", source: "November availability", sourceId: 4, received: "24 Nov", handled: false },
+  { id: "s2", buyer: "Kifisia Garden Centre", plant: "oli", quantity: 12, date: "2026-12-15", source: "November availability", sourceId: 4, received: "25 Nov", handled: false },
+  { id: "s3", buyer: "Lithos Landscapes", plant: "ros", quantity: 40, date: "", source: "Plants for a sunny border", sourceId: 3, received: "28 Nov", handled: true }
 ];
 
-/* ---------- Storage ---------- */
+/* ---------- Storage (this browser only) ---------- */
 
-const campaignKey = "fytagora-campaigns-v2";
-const requestKey = "fytagora-requests-v2";
+const campaignKey = "fytagora-campaigns-v3";
+const requestKey = "fytagora-requests-v3";
+const plantKey = "fytagora-plants-v1";
 
 function readDemoList(key, fallback) {
   try {
@@ -71,10 +133,23 @@ function readDemoList(key, fallback) {
     return structuredClone(fallback);
   }
 }
+/* A campaign text still at its template default follows the buyer's language. */
+function sourceText(c, field) {
+  const t = templates[c.type];
+  const value = c[field];
+  if (!t || (c.lang || "en") === catalogLang) return value;
+  const stock = (c.lang || "en") === "el" ? t.el?.[field] : t[field];
+  if (value !== stock) return value;
+  return catalogLang === "el" ? (t.el?.[field] ?? value) : t[field];
+}
 function writeDemoList(key, items) {
-  try { localStorage.setItem(key, JSON.stringify(items)); } catch {}
+  try { localStorage.setItem(key, JSON.stringify(items)); return true; } catch {
+    setTimeout(() => notify("This browser’s storage is full, so the last change won’t be kept after a reload. Remove some plant photos to make room."), 0);
+    return false;
+  }
 }
 
+const plants = readDemoList(plantKey, samplePlants);
 const campaigns = readDemoList(campaignKey, sampleCampaigns);
 const requests = readDemoList(requestKey, sampleRequests);
 
@@ -83,7 +158,7 @@ const requests = readDemoList(requestKey, sampleRequests);
 const screen = document.querySelector("#screen");
 const modal = document.querySelector("#modal");
 const notice = document.querySelector("#notice");
-const labels = { home: "This week", campaigns: "Campaigns", catalog: "Buyer catalog", buyers: "Buyer groups", requests: "Buyer requests", edit: "Campaigns" };
+const labels = { home: "This week", campaigns: "Campaigns", plants: "Plants", catalog: "Buyer catalog", buyers: "Buyer groups", requests: "Buyer requests", edit: "Campaigns", how: "How it works" };
 
 let page = "home";
 let current = 1;
@@ -91,9 +166,13 @@ let device = "desktop";
 let category = "All";
 let requestTab = "open";
 let catalogCampaign = null;
+let catalogLang = "en";
 let returnPage = "home";
 let messageTimer;
 let lastRequestTrigger = null;
+let dockObserver = null;
+let editingPlant = null;
+let pendingPhoto;
 
 /* ---------- Helpers ---------- */
 
@@ -103,6 +182,9 @@ const icons = {
   inbox: '<path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5"/><path d="M5.5 5h13l2.5 8.5V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5.5z"/>',
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8M18 14c2.1.8 3.5 3.1 3.5 6"/>',
   eye: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  leaf: '<path d="M5 19.5C5 11 10.5 5 20 4.5c0 9.5-6 15-14.5 15"/><path d="M5 20l8.5-8.5"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/>',
+  camera: '<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   up: '<path d="m6 14.5 6-6 6 6"/>',
   down: '<path d="m6 9.5 6 6 6-6"/>',
@@ -110,6 +192,7 @@ const icons = {
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   back: '<path d="M19 12H5.5M11 6l-6 6 6 6"/>',
   next: '<path d="M5 12h13.5M13 6l6 6-6 6"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
   monitor: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8.5 20h7M12 16v4"/>',
   phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
   send: '<path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/>',
@@ -127,23 +210,38 @@ function hydrateIcons(root = document) {
 }
 
 function safe(value) {
-  return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+  return String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 }
 const isSent = c => c.status === "Sent" || c.status === "Demo sent";
 const active = () => campaigns.find(item => item.id === current);
 const save = () => writeDemoList(campaignKey, campaigns);
+const savePlants = () => writeDemoList(plantKey, plants);
 const getPlant = id => plants.find(plant => plant.id === id);
+const inStock = () => plants.filter(p => !p.archived);
+const idsOf = c => c.ids.filter(id => getPlant(id));
 const groupNamed = name => groups.find(g => g.name === name) || groups[0];
-const euroPrice = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
+const money = { en: new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }), el: new Intl.NumberFormat("el-GR", { style: "currency", currency: "EUR" }) };
 const count = new Intl.NumberFormat("en-IE");
+const plantName = (p, lang = "en") => (lang === "el" && p.el ? p.el : p.name);
+const buyerLang = () => (page === "catalog" ? catalogLang : active()?.lang || "en");
 
 function plantOffer(c, id) {
   const plant = getPlant(id);
   const edits = c?.plantOffers?.[id];
-  return { ...plant, quantity: edits?.quantity ?? plant.qty, priceCents: edits?.priceCents ?? null };
+  const priceCents = edits && "priceCents" in edits ? edits.priceCents : plant.priceCents ?? null;
+  return { ...plant, quantity: edits?.quantity ?? plant.qty, priceCents };
 }
-function priceText(priceCents) {
-  return priceCents === null ? "Ask for price" : euroPrice.format(priceCents / 100);
+function priceText(priceCents, lang = "en") {
+  return priceCents === null ? copy[lang].ask : money[lang].format(priceCents / 100);
+}
+function parsePrice(text) {
+  const parts = /^(\d{1,7})(?:[.,](\d{1,2}))?$/.exec(text.trim());
+  return parts ? Number(parts[1]) * 100 + Number((parts[2] || "").padEnd(2, "0")) : null;
+}
+function photo(p, cls) {
+  return p.photo
+    ? '<img class="' + cls + '" src="' + safe(p.photo) + '" alt="" loading="lazy">'
+    : '<span class="' + cls + ' no-photo" aria-hidden="true">' + icon("leaf") + '</span>';
 }
 function prettyDate(value) {
   if (!value) return "Flexible";
@@ -159,7 +257,7 @@ function notify(message) {
 }
 
 function badge(status) {
-  const style = isSent({ status }) ? "sent" : status === "Prepared" ? "ready" : status === "Needs follow-up" ? "wait" : status === "Handled" ? "sent" : "draft";
+  const style = isSent({ status }) ? "sent" : status === "Prepared" ? "ready" : status === "Needs follow-up" || status === "Low stock" ? "wait" : status === "Handled" ? "sent" : "draft";
   return '<span class="badge ' + style + '">' + safe(status) + '</span>';
 }
 function button(text, action, kind = "", id = "", iconName = "") {
@@ -188,21 +286,21 @@ function gardenPath(c, extraClass = "") {
   }).join("") + '</ol>';
 }
 
-/* ---------- Screens ---------- */
+/* ---------- Overview ---------- */
 
 function home() {
   const weekly = campaigns.find(c => c.type === "weekly" && !isSent(c)) || campaigns.find(c => c.type === "weekly");
   const open = requests.filter(r => !r.handled);
   let hero;
   if (weekly) {
-    const offers = weekly.ids.map(id => plantOffer(weekly, id));
+    const offers = idsOf(weekly).map(id => plantOffer(weekly, id));
     const pots = offers.reduce((sum, p) => sum + p.quantity, 0);
     const priced = offers.filter(p => p.priceCents !== null).length;
     const cta = isSent(weekly)
       ? button("Start next week’s catalog", "create", "primary", "weekly", "plus")
       : button(weekly.status === "Prepared" ? "Review and send" : "Continue preparing", "edit", "primary", weekly.id, "next");
     const lead = isSent(weekly)
-      ? "This catalog has gone out. Start next week’s when the new stock list is in."
+      ? "This catalog has gone out. Update stock in Plants, then start next week’s."
       : weekly.status === "Prepared"
         ? "The plant list is in and prices are filled where you have them. Check it reads well, choose who gets it, and send."
         : "Pick what’s ready, set prices, and order the list so the plants buyers ask for most come first.";
@@ -223,7 +321,7 @@ function home() {
     + (open.length
       ? '<ul class="req-list">' + open.slice(0, 3).map(r => {
           const p = getPlant(r.plant);
-          return '<li><div><strong>' + safe(r.buyer) + '</strong><span class="req-what">' + count.format(r.quantity) + ' × ' + safe(p?.name || "Plant") + ' <em>' + safe(p?.size || "") + '</em></span>'
+          return '<li>' + (p ? photo(p, "req-img") : "") + '<div><strong>' + safe(r.buyer) + '</strong><span class="req-what">' + count.format(r.quantity) + ' × ' + safe(p?.name || "Plant") + ' <em>' + safe(p?.size || "") + '</em></span>'
             + '<span class="req-meta">' + (r.date ? "Wants delivery by " + prettyDate(r.date) : "Delivery date flexible") + '</span></div>'
             + button("Mark handled", "toggle-request", "ghost small", r.id, "check") + '</li>';
         }).join("") + '</ul>' + (open.length > 3 ? '<p class="more">' + (open.length - 3) + ' more in buyer requests</p>' : "")
@@ -249,7 +347,7 @@ function campaignList(items) {
     const replies = requestsFor(c).length;
     return '<li><button type="button" class="row" data-action="edit" data-id="' + c.id + '">'
       + '<span class="row-icon">' + icon(templates[c.type].icon) + '</span>'
-      + '<span class="row-main"><strong>' + safe(c.title) + '</strong><span>' + safe(templates[c.type].label) + ', ' + (c.sentOn ? "sent " + safe(c.sentOn) : safe(c.when)) + (isSent(c) ? ', to ' + safe(c.audience.toLowerCase()) : "") + '</span></span>'
+      + '<span class="row-main"><strong>' + safe(c.title) + '</strong><span>' + safe(templates[c.type].label) + ', ' + (c.sentOn ? "sent " + safe(c.sentOn) : safe(c.when)) + (isSent(c) ? ', to ' + safe(c.audience.toLowerCase()) : "") + (c.lang === "el" ? ", in Greek" : "") + '</span></span>'
       + (replies ? '<span class="replies">' + replies + (replies === 1 ? " request" : " requests") + '</span>' : '<span></span>')
       + badge(c.status) + icon("next") + '</button></li>';
   }).join("") + '</ul>';
@@ -262,6 +360,70 @@ function campaignsPage() {
     + '<section class="block"><h2 class="block-title">In progress</h2>' + campaignList(working) + '</section>'
     + '<section class="block"><h2 class="block-title">Sent</h2>' + campaignList(sent) + '</section>';
 }
+
+/* ---------- Plants (stock list) ---------- */
+
+function plantsPage() {
+  const live = inStock();
+  const gone = plants.filter(p => p.archived);
+  const pots = live.reduce((sum, p) => sum + p.qty, 0);
+  const cards = live.map(p => {
+    const status = p.qty === 0 ? '<span class="badge draft">Sold out</span>' : p.qty < 60 ? badge("Low stock") : "";
+    return '<li><button type="button" class="plant-card" data-action="plant-edit" data-id="' + safe(p.id) + '" aria-label="Edit ' + safe(p.name) + '">'
+      + '<span class="pc-photo">' + photo(p, "pc-img") + status + '</span>'
+      + '<span class="pc-body"><strong>' + safe(p.name) + '</strong><em>' + safe(p.species) + '</em>'
+      + '<span class="pc-el" lang="el">' + safe(p.el || "") + '</span>'
+      + '<span class="pc-facts"><span><b>' + count.format(p.qty) + '</b> ready</span><span>' + safe(p.size) + ' pot</span><span>' + (p.priceCents === null ? "No list price" : '<b>' + money.en.format(p.priceCents / 100) + '</b>') + '</span></span>'
+      + '</span><span class="pc-edit">' + icon("edit") + 'Edit</span></button></li>';
+  }).join("");
+  return pageTitle("Plants", "Your stock list. Campaigns and the buyer catalog take names, photos, stock and list prices from here.", button("Add plant", "plant-new", "primary", "", "plus"))
+    + '<p class="stock-sum">' + live.length + ' plants in stock, ' + count.format(pots) + ' pots ready</p>'
+    + '<ul class="plant-grid">' + cards + '<li><button type="button" class="plant-card add" data-action="plant-new">' + icon("plus") + '<strong>Add a plant</strong><span>Name, photo, pot size, stock and price</span></button></li></ul>'
+    + (gone.length ? '<section class="block"><h2 class="block-title">Removed from stock</h2><ul class="list">' + gone.map(p => '<li class="gone-row">' + photo(p, "gone-img") + '<span class="row-main"><strong>' + safe(p.name) + '</strong><span>' + safe(p.species) + ', ' + safe(p.size) + '</span></span>' + button("Put back in stock", "plant-restore", "ghost small", p.id, "reset") + '</li>').join("") + '</ul></section>' : "");
+}
+
+function plantDialog(id) {
+  const p = id ? getPlant(id) : { name: "", el: "", species: "", size: "2 L", qty: 0, category: "Aromatics", priceCents: null, photo: "" };
+  editingPlant = id || null;
+  pendingPhoto = undefined;
+  openDialog('<form id="plant-form" novalidate><h2 id="modal-title">' + (id ? "Edit " + safe(p.name) : "Add a plant") + '</h2>'
+    + '<div class="photo-field"><div class="photo-prev" id="photo-prev">' + photo(p, "pf-img") + '</div><div>'
+    + '<label class="btn ghost small file-btn">' + icon("camera") + '<span id="photo-label">' + (p.photo ? "Change photo" : "Add photo") + '</span><input type="file" name="photo" accept="image/*"></label>'
+    + '<button type="button" class="btn link small" data-action="photo-clear"' + (p.photo ? "" : " hidden") + '>Remove photo</button>'
+    + '<p class="fine">A clear photo of the plant in its pot works best. It is resized to keep the demo light.</p></div></div>'
+    + '<label class="field"><span>Name</span><input name="name" required maxlength="60" value="' + safe(p.name) + '" placeholder="French lavender"></label>'
+    + '<div class="field-row"><label class="field"><span>Name in Greek</span><input name="el" lang="el" maxlength="60" value="' + safe(p.el || "") + '" placeholder="Γαλλική λεβάντα"></label>'
+    + '<label class="field"><span>Botanical name</span><input name="species" maxlength="80" value="' + safe(p.species) + '" placeholder="Lavandula dentata"></label></div>'
+    + '<div class="field-row three"><label class="field"><span>Category</span><select name="category">' + categories.map(c => '<option' + (c === p.category ? " selected" : "") + '>' + c + '</option>').join("") + '</select></label>'
+    + '<label class="field"><span>Pot size</span><input name="size" required maxlength="12" value="' + safe(p.size) + '"></label>'
+    + '<label class="field"><span>Pots ready</span><input name="qty" type="number" required min="0" max="99999" step="1" value="' + p.qty + '"></label></div>'
+    + '<label class="field"><span>List price per pot <em>optional</em></span><span class="affix"><span class="sym" aria-hidden="true">€</span><input name="price" inputmode="decimal" maxlength="10" placeholder="Ask for price" value="' + (p.priceCents === null ? "" : (p.priceCents / 100).toFixed(2)) + '"></span></label>'
+    + '<p id="plant-error" class="error" role="alert"></p>'
+    + '<div class="actions spread">' + (id && !p.archived ? button("Remove from stock", "plant-archive", "link danger", id) : "<span></span>")
+    + '<span class="actions-end">' + button("Cancel", "close", "ghost") + '<button type="submit" class="btn primary">' + (id ? "Save changes" : "Add plant") + '</button></span></div></form>');
+}
+
+/* Shrink an uploaded photo so it fits in browser storage. */
+function readPhoto(file) {
+  return new Promise((resolve, reject) => {
+    if (!file.type.startsWith("image/")) { reject(new Error("Choose an image file, such as a JPG or PNG.")); return; }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 640 / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL("image/jpeg", 0.8));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("That file could not be read as a picture.")); };
+    img.src = url;
+  });
+}
+
+/* ---------- Buyer groups, requests ---------- */
 
 function buyersPage() {
   const total = groups[0].count;
@@ -280,7 +442,7 @@ function requestsPage() {
   const rows = shown.map(item => {
     const p = getPlant(item.plant);
     return '<tr class="' + (item.handled ? "is-done" : "") + '"><td><strong>' + safe(item.buyer) + '</strong><span class="sub">Received ' + safe(item.received || "today") + '</span></td>'
-      + '<td><strong>' + count.format(item.quantity) + ' × ' + safe(p?.name || "Plant") + '</strong><span class="sub">' + safe(p?.size || "") + ' pots</span></td>'
+      + '<td><div class="ask-cell">' + (p ? photo(p, "req-img") : "") + '<div><strong>' + count.format(item.quantity) + ' × ' + safe(p?.name || "Plant") + '</strong><span class="sub">' + safe(p?.size || "") + ' pots</span></div></div></td>'
       + '<td>' + prettyDate(item.date) + '</td>'
       + '<td><span class="sub">' + safe(item.source) + '</span></td>'
       + '<td>' + badge(item.handled ? "Handled" : "Needs follow-up") + '</td>'
@@ -289,58 +451,95 @@ function requestsPage() {
   const empty = requestTab === "open"
     ? '<div class="empty"><h3>All caught up</h3><p>Every buyer has heard back. New requests from emails and the catalog will appear here.</p></div>'
     : '<div class="empty"><h3>Nothing here yet</h3><p>Requests appear once buyers ask for plants.</p></div>';
-  return pageTitle("Buyer requests", "Plants buyers asked for from an email or the catalog. Follow up, then mark them handled.")
+  return pageTitle("Buyer requests", "Plants buyers asked for from an email or the catalog. Call or email to confirm price and delivery, then mark them handled.")
     + '<div class="seg tabs" role="group" aria-label="Show requests">' + tabs + '</div>'
     + (shown.length ? '<div class="scroller"><table class="data-table requests"><thead><tr><th scope="col">Buyer</th><th scope="col">Asked for</th><th scope="col">Delivery</th><th scope="col">From</th><th scope="col">Status</th><th scope="col"><span class="sr">Action</span></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : empty);
 }
 
+/* ---------- Buyer catalog ---------- */
+
 function catalogPage() {
+  const T = copy[catalogLang];
   const source = catalogCampaign;
-  const ids = source?.ids ?? plants.map(plant => plant.id);
+  const ids = source ? idsOf(source) : inStock().map(plant => plant.id);
   const entries = ids.map(id => plantOffer(source, id));
   const cats = ["All", ...new Set(entries.map(p => p.category))];
   if (!cats.includes(category)) category = "All";
   const shown = category === "All" ? entries : entries.filter(plant => plant.category === category);
-  const filters = cats.map(name => '<button type="button" class="filter" aria-pressed="' + (name === category) + '" data-action="filter" data-id="' + name + '">' + name + '</button>').join("");
-  const rows = shown.map(p => '<li class="stock"><div class="stock-name"><strong>' + p.name + '</strong><em>' + p.species + '</em></div>'
-    + '<div class="stock-cell"><span class="k">Pot</span>' + p.size + '</div>'
-    + '<div class="stock-cell"><span class="k">Ready</span>' + count.format(p.quantity) + '</div>'
-    + '<div class="stock-cell price ' + (p.priceCents === null ? "ask" : "") + '"><span class="k">Per pot</span>' + priceText(p.priceCents) + '</div>'
-    + (p.quantity > 0 ? button("Request", "request", "ghost small", p.id) : '<span class="sold">Sold out this week</span>') + '</li>').join("");
-  return '<header class="shop-head"><div class="shop-brand"><svg class="brandmark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20"/><path d="M12 29c3-9 8-15 17-18-1 9-6 15-15 17m-2 1 9-10" /></svg><span>Fytagora Nursery</span></div><span class="shop-where">Wholesale, Attica</span></header>'
-    + '<section class="shop-hero"><h1>' + safe(source?.title || "Ready this week") + '</h1><p>' + safe(source?.intro || "Everything ready for dispatch this week. Ask for the quantities you need and we’ll confirm price and delivery.") + '</p></section>'
-    + '<div class="shop-tools"><div class="filters" role="group" aria-label="Plant category">' + filters + '</div><p class="shop-count">' + shown.length + (shown.length === 1 ? " plant" : " plants") + '</p></div>'
+  const filters = cats.map(name => '<button type="button" class="filter" aria-pressed="' + (name === category) + '" data-action="filter" data-id="' + safe(name) + '">' + safe(T.cats[name] || name) + '</button>').join("");
+  const rows = shown.map(p => '<li class="stock">' + photo(p, "stock-img")
+    + '<div class="stock-name"><strong>' + safe(plantName(p, catalogLang)) + '</strong><em>' + safe(p.species) + '</em></div>'
+    + '<div class="stock-cell"><span class="k">' + T.pot + '</span>' + safe(p.size) + '</div>'
+    + '<div class="stock-cell"><span class="k">' + T.ready + '</span>' + count.format(p.quantity) + '</div>'
+    + '<div class="stock-cell price ' + (p.priceCents === null ? "ask" : "") + '"><span class="k">' + T.perPot + '</span>' + priceText(p.priceCents, catalogLang) + '</div>'
+    + (p.quantity > 0 ? button(T.request, "request", "ghost small", p.id) : '<span class="sold">' + T.soldOut + '</span>') + '</li>').join("");
+  const credited = entries.filter(p => p.credit && p.photo && p.photo.startsWith("./assets/"));
+  const credits = credited.length ? '<p class="credits">' + T.photos + ' ' + credited.map(p => safe(plantName(p, catalogLang)) + ' ' + T.by + ' <a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p.credit[2]) + '" target="_blank" rel="noopener">' + safe(p.credit[0]) + '</a> (' + safe(p.credit[1]) + ')').join(", ") + '.</p>' : "";
+  const title = source ? sourceText(source, "title") : T.catTitle;
+  const intro = source ? sourceText(source, "intro") : T.catIntro;
+  return '<header class="shop-head" lang="' + catalogLang + '"><div class="shop-brand"><svg class="brandmark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20"/><path d="M12 29c3-9 8-15 17-18-1 9-6 15-15 17m-2 1 9-10" /></svg><span>' + T.nursery + '</span></div>'
+    + '<div class="shop-right"><span class="shop-where">' + T.where + '</span><div class="seg lang" role="group" aria-label="Language"><button type="button" data-action="catalog-lang" data-id="en" aria-pressed="' + (catalogLang === "en") + '" lang="en">EN</button><button type="button" data-action="catalog-lang" data-id="el" aria-pressed="' + (catalogLang === "el") + '" lang="el">ΕΛ</button></div></div></header>'
+    + '<div lang="' + catalogLang + '"><section class="shop-hero"><h1>' + safe(title) + '</h1><p>' + safe(intro) + '</p></section>'
+    + '<div class="shop-tools"><div class="filters" role="group" aria-label="' + T.catLabel + '">' + filters + '</div><p class="shop-count">' + T.plantsN(shown.length) + '</p></div>'
     + '<ul class="stock-list">' + rows + '</ul>'
-    + '<p class="shop-foot">Prices exclude VAT and delivery. Quantities change during the week; we confirm every request by phone or email.</p>';
+    + '<p class="shop-foot">' + T.shopFoot + '</p>' + credits + '</div>';
+}
+
+/* ---------- How it works ---------- */
+
+function howPage() {
+  const steps = [
+    ["Prepare", "Keep <b>Plants</b> up to date with stock, photos and list prices. Open this week’s catalog, choose what to show and in what order, and adjust prices for this email if you need to."],
+    ["Review", "Check the email as buyers will see it, on a computer and on a phone, in English or Greek."],
+    ["Send", "Pick a buyer group and send. In the live version an email service such as Brevo or Mailchimp delivers it from Fytagora’s own address."],
+    ["Requests", "Buyers ask for plants from the email or the catalog. Each request lands in <b>Buyer requests</b>, tagged with the campaign it came from."]
+  ];
+  return pageTitle("How it works", "Fytagora Campaign Studio turns the weekly stock list into an email for wholesale buyers, and collects what they ask for in one place.")
+    + '<section class="how-path card"><h2>The weekly path</h2><ol class="how-steps">' + steps.map(([name, text], i) => '<li><span class="stone' + (i < 3 ? " done" : "") + '">' + (i < 3 ? icon("check") : "") + '</span><div><h3>' + name + '</h3><p>' + text + '</p></div></li>').join("") + '</ol></section>'
+    + '<div class="how-grid">'
+    + '<section class="card"><h2>Two sides of one app</h2><div class="sides"><div><h3>' + icon("home") + 'The studio</h3><p>For the nursery team. Plants, campaigns, buyer groups and requests. In the live version it sits behind a sign-in.</p></div>'
+    + '<div><h3>' + icon("eye") + 'The buyer catalog</h3><p>A public web page with what is ready this week, with photos, pot sizes, stock and prices, in English or Greek. Buyers open it from the email without an account. The same link can go on the website, Viber or WhatsApp. Stock and prices come straight from <b>Plants</b>, so it is never out of date.</p></div></div></section>'
+    + '<section class="card"><h2>How orders come in</h2><ol class="flow">'
+    + '<li>A buyer taps <b>Request</b> on a plant, in the email or the catalog.</li>'
+    + '<li>They fill in company, how many pots and a delivery date. No account needed.</li>'
+    + '<li>The request is saved and appears in <b>Buyer requests</b> and on <b>This week</b>. In the live version Fytagora also gets an email or SMS alert, and the buyer gets a confirmation.</li>'
+    + '<li>You call or email to confirm price, availability and delivery, then mark it handled. A request becomes an order once you confirm it.</li>'
+    + '</ol><p class="fine">Buyers can also simply reply to the email. Replies go to Fytagora’s inbox as usual.</p></section>'
+    + '<section class="card"><h2>What this demo simulates</h2><ul class="plain"><li>No email is sent. <b>Send</b> records the campaign as sent.</li><li>Everything is stored in this browser only, so each browser has its own copy. <b>Reset demo data</b> restores the samples.</li><li>Buyer groups are sample numbers.</li><li>Plant photos are from Wikimedia Commons, credited in the catalog. Fytagora’s own photos would replace them.</li></ul></section>'
+    + '<section class="card"><h2>What the live version needs</h2><ul class="plain"><li>A small server and database for plants, campaigns and requests, for example on Vercel with Supabase.</li><li>An email service sending from Fytagora’s domain, with unsubscribe links, as GDPR requires.</li><li>The existing buyer mailing list, imported from a spreadsheet.</li><li>Sign-in for the nursery team.</li><li>Optional: export confirmed orders to the invoicing system.</li></ul></section>'
+    + '</div>';
 }
 
 /* ---------- Editor ---------- */
 
 function renderedEmail(c) {
-  const rows = c.ids.map(id => {
+  const lang = c.lang || "en";
+  const T = copy[lang];
+  const rows = idsOf(c).map(id => {
     const p = plantOffer(c, id);
-    return '<div class="em-row"><div><strong>' + p.name + '</strong><em>' + p.species + '</em></div><div class="em-right"><strong class="' + (p.priceCents === null ? "ask" : "") + '">' + priceText(p.priceCents) + '</strong><span>' + p.size + ' pot, ' + count.format(p.quantity) + ' ready</span></div></div>';
+    return '<div class="em-row">' + photo(p, "em-img") + '<div class="em-name"><strong>' + safe(plantName(p, lang)) + '</strong><em>' + safe(p.species) + '</em></div><div class="em-right"><strong class="' + (p.priceCents === null ? "ask" : "") + '">' + priceText(p.priceCents, lang) + '</strong><span>' + T.potReady(safe(p.size), count.format(p.quantity)) + '</span></div></div>';
   }).join("");
-  const cta = c.type === "weekly" ? button("View the full catalog", "catalog", "email-btn") : button("Request plants", "request", "email-btn");
-  return '<div class="email ' + (device === "mobile" ? "phone" : "") + '">'
-    + '<div class="email-top"><div><span>From</span>Fytagora Nursery</div><div><span>Subject</span>' + safe(c.subject || "No subject yet") + '</div></div>'
-    + '<div class="email-cover ' + (c.layout === "compact" ? "tinted" : "") + '"><p>Fytagora Nursery</p><h2>' + safe(c.title || "Add a headline") + '</h2></div>'
+  const cta = c.type === "weekly" ? button(T.viewCatalog, "catalog", "email-btn") : button(T.requestPlants, "request", "email-btn");
+  return '<div class="email ' + (device === "mobile" ? "phone" : "") + '" lang="' + lang + '">'
+    + '<div class="email-top"><div><span>' + T.from + '</span>' + T.nursery + '</div><div><span>' + T.subject + '</span>' + safe(c.subject || T.noSubject) + '</div></div>'
+    + '<div class="email-cover ' + (c.layout === "compact" ? "tinted" : "") + '"><p>' + T.nursery + '</p><h2>' + safe(c.title || T.addHeadline) + '</h2></div>'
     + '<div class="email-body"><p>' + safe(c.intro) + '</p>'
-    + (rows ? '<div class="em-table">' + rows + '</div>' : '<p class="em-empty">Add plants to show them here.</p>')
-    + cta + '<p class="em-foot">Questions about delivery? Reply to this email or call us on 210 000 0000.</p></div></div>';
+    + (rows ? '<div class="em-table">' + rows + '</div>' : '<p class="em-empty">' + T.addPlants + '</p>')
+    + cta + '<p class="em-foot">' + T.emailFoot + '</p></div></div>';
 }
 
 function plantRows(c) {
-  return c.ids.map((id, index) => {
+  const ids = idsOf(c);
+  return ids.map((id, index) => {
     const p = plantOffer(c, id);
     const priceValue = p.priceCents === null ? "" : (p.priceCents / 100).toFixed(2);
     return '<li class="pl-row">'
-      + '<div class="pl-move">' + '<button type="button" data-action="up" data-id="' + id + '" aria-label="Move ' + p.name + ' up"' + (index === 0 ? " disabled" : "") + '>' + icon("up") + '</button>'
-      + '<button type="button" data-action="down" data-id="' + id + '" aria-label="Move ' + p.name + ' down"' + (index === c.ids.length - 1 ? " disabled" : "") + '>' + icon("down") + '</button></div>'
-      + '<div class="pl-name"><strong>' + p.name + '</strong><span>' + p.size + ' pot, ' + p.category.toLowerCase() + '</span></div>'
-      + '<label class="pl-field"><span>Price per pot</span><span class="affix"><span class="sym" aria-hidden="true">€</span><input type="text" inputmode="decimal" maxlength="10" data-offer="priceCents" data-id="' + id + '" aria-label="Price per pot for ' + p.name + ' in euros" placeholder="Ask" value="' + priceValue + '"></span></label>'
-      + '<label class="pl-field"><span>Ready</span><input type="number" min="0" max="99999" step="1" required data-offer="quantity" data-id="' + id + '" aria-label="Pots of ' + p.name + ' ready" value="' + p.quantity + '"></label>'
-      + '<button type="button" class="pl-remove" data-action="remove-plant" data-id="' + id + '" aria-label="Remove ' + p.name + ' from this email">' + icon("x") + '</button></li>';
+      + '<div class="pl-move"><button type="button" data-action="up" data-id="' + safe(id) + '" aria-label="Move ' + safe(p.name) + ' up"' + (index === 0 ? " disabled" : "") + '>' + icon("up") + '</button>'
+      + '<button type="button" data-action="down" data-id="' + safe(id) + '" aria-label="Move ' + safe(p.name) + ' down"' + (index === ids.length - 1 ? " disabled" : "") + '>' + icon("down") + '</button></div>'
+      + '<div class="pl-name">' + photo(p, "pl-img") + '<div><strong>' + safe(p.name) + '</strong><span>' + safe(p.size) + ' pot' + (p.archived ? ", removed from stock" : "") + '</span></div></div>'
+      + '<label class="pl-field"><span>Price per pot</span><span class="affix"><span class="sym" aria-hidden="true">€</span><input type="text" inputmode="decimal" maxlength="10" data-offer="priceCents" data-id="' + safe(id) + '" aria-label="Price per pot for ' + safe(p.name) + ' in euros" placeholder="Ask" value="' + priceValue + '"></span></label>'
+      + '<label class="pl-field"><span>Ready</span><input type="number" min="0" max="99999" step="1" required data-offer="quantity" data-id="' + safe(id) + '" aria-label="Pots of ' + safe(p.name) + ' ready" value="' + p.quantity + '"></label>'
+      + '<button type="button" class="pl-remove" data-action="remove-plant" data-id="' + safe(id) + '" aria-label="Remove ' + safe(p.name) + ' from this email">' + icon("x") + '</button></li>';
   }).join("");
 }
 
@@ -348,7 +547,8 @@ function editorPage() {
   const c = active();
   if (!c) { page = "campaigns"; return campaignsPage(); }
   const readonly = isSent(c);
-  const others = plants.filter(p => !c.ids.includes(p.id));
+  const ids = idsOf(c);
+  const others = inStock().filter(p => !ids.includes(p.id));
   const head = '<div class="ed-head">' + button("Campaigns", "go", "link back", "campaigns", "back")
     + '<div class="ed-title"><div><h1>' + safe(c.title || "Untitled campaign") + '</h1><p>' + safe(templates[c.type].label) + ', ' + safe(c.when) + ' ' + badge(c.status) + '</p></div>'
     + '<div class="ed-go">' + gardenPath(c) + (readonly ? "" : button("Review and send", "review", "primary", "", "send")) + '</div></div></div>';
@@ -356,33 +556,54 @@ function editorPage() {
   let left;
   if (readonly) {
     const replies = requestsFor(c);
-    left = '<section class="card"><h2>Sent to ' + safe(c.audience.toLowerCase()) + '</h2><p>' + groupNamed(c.audience).count + ' buyers received this campaign.</p>'
+    left = '<section class="card"><h2>Sent to ' + safe(c.audience.toLowerCase()) + '</h2><p>' + groupNamed(c.audience).count + ' buyers received this campaign' + (c.lang === "el" ? ", in Greek" : "") + '.</p>'
       + '<div class="sent-replies"><h3>' + (replies.length ? replies.length + (replies.length === 1 ? " request" : " requests") + " so far" : "No requests yet") + '</h3>'
       + (replies.length ? '<ul class="req-list compact">' + replies.map(r => '<li><div><strong>' + safe(r.buyer) + '</strong><span class="req-what">' + count.format(r.quantity) + ' × ' + safe(getPlant(r.plant)?.name || "Plant") + '</span></div>' + badge(r.handled ? "Handled" : "Needs follow-up") + '</li>').join("") + '</ul>' + button("Open buyer requests", "go", "ghost", "requests") : '<p class="empty-note">Requests from this email will show up here and in buyer requests.</p>')
       + '</div></section>';
   } else {
     left = '<section class="card">'
       + '<h2>Message</h2>'
-      + '<label class="field"><span>Subject line</span><input maxlength="120" data-field="subject" value="' + safe(c.subject) + '"></label>'
-      + '<label class="field"><span>Headline on the photo</span><input maxlength="72" data-field="title" value="' + safe(c.title) + '"></label>'
-      + '<label class="field"><span>Opening note</span><textarea maxlength="420" rows="3" data-field="intro">' + safe(c.intro) + '</textarea></label>'
+      + '<div class="field"><span id="lang-label">Language buyers see</span><div class="seg" role="group" aria-labelledby="lang-label">'
+      + '<button type="button" data-action="lang" data-id="en" aria-pressed="' + (c.lang !== "el") + '">English</button>'
+      + '<button type="button" data-action="lang" data-id="el" aria-pressed="' + (c.lang === "el") + '" lang="el">Ελληνικά</button></div></div>'
+      + '<label class="field"><span>Subject line</span><input maxlength="120" data-field="subject" value="' + safe(c.subject) + '" lang="' + (c.lang || "en") + '"></label>'
+      + '<label class="field"><span>Headline on the photo</span><input maxlength="72" data-field="title" value="' + safe(c.title) + '" lang="' + (c.lang || "en") + '"></label>'
+      + '<label class="field"><span>Opening note</span><textarea maxlength="420" rows="3" data-field="intro" lang="' + (c.lang || "en") + '">' + safe(c.intro) + '</textarea></label>'
       + '<div class="field"><span id="cover-label">Cover</span><div class="seg" role="group" aria-labelledby="cover-label">'
       + '<button type="button" data-action="layout" data-id="photo" aria-pressed="' + (c.layout !== "compact") + '">Full photo</button>'
       + '<button type="button" data-action="layout" data-id="compact" aria-pressed="' + (c.layout === "compact") + '">Tinted</button></div></div>'
       + '</section>'
-      + '<section class="card"><div class="heading"><h2>Plants in this email</h2><span class="count-pill">' + c.ids.length + '</span></div>'
-      + '<p class="hint">The order here is the order buyers see. Leave a price empty to show “Ask for price”.</p>'
-      + (c.ids.length ? '<ol class="pl-list">' + plantRows(c) + '</ol>' : '<p class="empty-note">No plants yet. Add some from this week’s stock below.</p>')
-      + (others.length ? '<h3 class="add-title">Add from this week’s stock</h3><div class="add-list">' + others.map(p => '<button type="button" class="add-chip" data-action="add-plant" data-id="' + p.id + '">' + icon("plus") + p.name + ' <span>' + p.size + ', ' + p.qty + ' ready</span></button>').join("") + '</div>' : "")
+      + '<section class="card"><div class="heading"><h2>Plants in this email</h2><span class="count-pill">' + ids.length + '</span></div>'
+      + '<p class="hint">The order here is the order buyers see. Prices start from the list price in Plants; change them here for this email only, or clear one to show “Ask for price”.</p>'
+      + (ids.length ? '<ol class="pl-list">' + plantRows(c) + '</ol>' : '<p class="empty-note">No plants yet. Add some from this week’s stock below.</p>')
+      + (others.length ? '<h3 class="add-title">Add from this week’s stock</h3><div class="add-list">' + others.map(p => '<button type="button" class="add-chip" data-action="add-plant" data-id="' + safe(p.id) + '">' + icon("plus") + safe(p.name) + ' <span>' + safe(p.size) + ', ' + p.qty + ' ready</span></button>').join("") + '</div>' : "")
       + '</section>';
   }
 
-  const preview = '<section class="preview"><div class="preview-head"><h2>What buyers see</h2><div class="seg" role="group" aria-label="Preview size">'
+  const preview = '<section class="preview" id="preview" tabindex="-1"><div class="preview-head"><h2>What buyers see</h2><div class="seg" role="group" aria-label="Preview size">'
     + '<button type="button" data-action="device" data-id="desktop" aria-pressed="' + (device === "desktop") + '">' + icon("monitor") + 'Desktop</button>'
     + '<button type="button" data-action="device" data-id="mobile" aria-pressed="' + (device === "mobile") + '">' + icon("phone") + 'Phone</button></div></div>'
     + '<div id="email-preview">' + renderedEmail(c) + '</div></section>';
 
-  return head + '<div class="editor"><div class="ed-left">' + left + '</div>' + preview + '</div>';
+  const dock = '<div class="ed-dock">' + '<button type="button" class="btn light" data-action="dock-jump" id="dock-jump">' + icon("eye") + '<span>See the email</span></button>'
+    + (readonly ? "" : button("Review and send", "review", "primary", "", "send")) + '</div>';
+
+  return head + '<div class="editor"><div class="ed-left" id="ed-left" tabindex="-1">' + left + '</div>' + preview + '</div>' + dock;
+}
+
+/* On narrow screens the preview sits below the form; the dock jumps between them. */
+function setupDock() {
+  dockObserver?.disconnect();
+  const target = document.querySelector("#preview");
+  const jump = document.querySelector("#dock-jump");
+  if (!target || !jump) return;
+  dockObserver = new IntersectionObserver(([entry]) => {
+    const seeing = entry.isIntersecting;
+    jump.dataset.mode = seeing ? "edit" : "preview";
+    jump.querySelector("span").textContent = seeing ? "Back to editing" : "See the email";
+    jump.querySelector("svg").outerHTML = icon(seeing ? "edit" : "eye");
+  }, { rootMargin: "-40% 0px -40% 0px" });
+  dockObserver.observe(target);
 }
 
 /* ---------- Render ---------- */
@@ -396,16 +617,25 @@ function updateCount() {
 function render() {
   updateCount();
   document.body.classList.toggle("buyer-mode", page === "catalog");
+  document.body.classList.toggle("has-dock", page === "edit");
   document.querySelector("#crumb").textContent = labels[page];
   document.querySelectorAll(".nav").forEach(el => el.setAttribute("aria-current", el.dataset.page === (page === "edit" ? "campaigns" : page) ? "page" : "false"));
-  const pages = { home, campaigns: campaignsPage, catalog: catalogPage, buyers: buyersPage, requests: requestsPage, edit: editorPage };
+  const pages = { home, campaigns: campaignsPage, plants: plantsPage, catalog: catalogPage, buyers: buyersPage, requests: requestsPage, edit: editorPage, how: howPage };
   screen.innerHTML = pages[page]();
+  if (page === "edit") setupDock(); else dockObserver?.disconnect();
 }
 function go(next) {
   if (next === "catalog" && page !== "catalog") returnPage = page;
   page = next;
   render();
   window.scrollTo(0, 0);
+}
+function openCatalog(fromCampaign) {
+  catalogCampaign = fromCampaign;
+  catalogLang = fromCampaign?.lang || "en";
+  category = "All";
+  if (modal.open) modal.close();
+  go("catalog");
 }
 function openDialog(content, kind = "") {
   modal.className = kind;
@@ -426,13 +656,14 @@ function reviewDialog() {
   const invalid = screen.querySelector("[data-offer]:invalid");
   if (invalid) { invalid.reportValidity(); return; }
   const c = active();
-  if (!c.subject.trim() || !c.title.trim() || !c.ids.length) { notify("Add a subject, a headline and at least one plant before sending."); return; }
-  const priced = c.ids.filter(id => plantOffer(c, id).priceCents !== null).length;
+  const ids = idsOf(c);
+  if (!c.subject.trim() || !c.title.trim() || !ids.length) { notify("Add a subject, a headline and at least one plant before sending."); return; }
+  const priced = ids.filter(id => plantOffer(c, id).priceCents !== null).length;
   openDialog('<form id="send-form" method="dialog"><h2 id="modal-title">Send this campaign</h2>'
-    + '<div class="sum"><span>Subject</span><strong>' + safe(c.subject) + '</strong><span>' + c.ids.length + ' plants, ' + priced + ' with a price' + (priced < c.ids.length ? ", the rest show “Ask for price”" : "") + '</span></div>'
+    + '<div class="sum"><span>Subject</span><strong>' + safe(c.subject) + '</strong><span>' + ids.length + ' plants, ' + priced + ' with a price' + (priced < ids.length ? ", the rest show “Ask for price”" : "") + (c.lang === "el" ? ". In Greek." : "") + '</span></div>'
     + '<fieldset class="audience"><legend>Who gets it</legend>' + groups.map((g, i) => '<label class="aud"><input type="radio" name="audience" value="' + i + '"' + (g.name === c.audience ? " checked" : "") + '><span><strong>' + g.name + '</strong><span>' + g.description + '</span></span><b>' + g.count + '</b></label>').join("") + '</fieldset>'
     + '<p class="fine">This demo records the send but no email leaves the browser.</p>'
-    + '<div class="actions">' + button("Cancel", "close", "ghost") + '<button type="submit" class="btn primary" id="send-btn">' + icon("send") + 'Send to ' + groupNamed(c.audience).count + ' buyers</button></div></form>');
+    + '<div class="actions">' + button("Cancel", "close", "ghost") + '<button type="submit" class="btn primary" id="send-btn">' + icon("send") + '<span>Send to ' + groupNamed(c.audience).count + ' buyers</span></button></div></form>');
 }
 
 function sentDialog(c) {
@@ -446,61 +677,76 @@ function sentDialog(c) {
 }
 
 function requestDialog(plantId) {
+  const lang = buyerLang();
+  const T = copy[lang];
   const source = page === "edit" ? active() : catalogCampaign;
-  const ids = (source?.ids?.length ? source.ids : plants.map(p => p.id)).filter(id => plantOffer(source, id).quantity > 0);
+  const ids = (source ? idsOf(source) : inStock().map(p => p.id)).filter(id => plantOffer(source, id).quantity > 0);
   lastRequestTrigger = plantId || null;
   const pick = ids.includes(plantId) ? plantId : ids[0];
-  if (!pick) { notify("No plants in stock to request right now."); return; }
-  const options = ids.map(id => { const p = plantOffer(source, id); return '<option value="' + id + '"' + (id === pick ? " selected" : "") + '>' + p.name + ', ' + p.size + ' (' + p.quantity + ' ready)</option>'; }).join("");
+  if (!pick) { notify(T.none); return; }
+  const options = ids.map(id => { const p = plantOffer(source, id); return '<option value="' + safe(id) + '"' + (id === pick ? " selected" : "") + '>' + safe(plantName(p, lang)) + ', ' + safe(p.size) + ' (' + p.quantity + ')</option>'; }).join("");
   const p = plantOffer(source, pick);
-  openDialog('<form id="request-form"><h2 id="modal-title">Ask for plants</h2><p>Tell Fytagora what you need. They confirm price and delivery within a working day.</p>'
-    + '<label class="field"><span>Company</span><input name="buyer" required maxlength="80" value="Attica Garden Studio" autocomplete="organization"></label>'
-    + '<label class="field"><span>Plant</span><select name="plant">' + options + '</select></label>'
-    + '<div class="field-row"><label class="field"><span>How many pots</span><input name="quantity" required type="number" min="1" max="' + p.quantity + '" value="' + Math.min(24, p.quantity) + '"></label>'
-    + '<label class="field"><span>Delivery by <em>optional</em></span><input name="date" type="date" min="2026-12-07"></label></div>'
+  openDialog('<form id="request-form" novalidate lang="' + lang + '"><h2 id="modal-title">' + T.formTitle + '</h2><p>' + T.formLead + '</p>'
+    + '<label class="field"><span>' + T.company + '</span><input name="buyer" required maxlength="80" value="Attica Garden Studio" autocomplete="organization"></label>'
+    + '<label class="field"><span>' + T.plant + '</span><select name="plant">' + options + '</select></label>'
+    + '<div class="field-row"><label class="field"><span>' + T.howMany + '</span><input name="quantity" required type="number" min="1" max="' + p.quantity + '" value="' + Math.min(24, p.quantity) + '"></label>'
+    + '<label class="field"><span>' + T.deliveryBy + ' <em>' + T.optional + '</em></span><input name="date" type="date" min="2026-12-07"></label></div>'
     + '<p id="request-error" class="error" role="alert"></p>'
-    + '<div class="actions">' + button("Cancel", "close", "ghost") + '<button class="btn primary" type="submit">' + icon("send") + 'Send request</button></div></form>');
+    + '<div class="actions">' + button(T.cancel, "close", "ghost") + '<button class="btn primary" type="submit">' + icon("send") + T.send + '</button></div></form>');
 }
 
 function resetDialog() {
-  openDialog('<h2 id="modal-title">Reset the demo?</h2><p>This puts back the sample campaigns and buyer requests in this browser. Your edits and test requests are removed.</p><div class="actions">' + button("Keep my changes", "close", "ghost") + button("Reset demo data", "reset-confirm", "primary") + '</div>');
+  openDialog('<h2 id="modal-title">Reset the demo?</h2><p>This puts back the sample plants, campaigns and buyer requests in this browser. Your edits, uploaded photos and test requests are removed.</p><div class="actions">' + button("Keep my changes", "close", "ghost") + button("Reset demo data", "reset-confirm", "primary") + '</div>');
 }
 
 /* ---------- Events ---------- */
 
 function move(id, delta) {
-  const ids = active().ids;
-  const pos = ids.indexOf(id);
+  const c = active();
+  c.ids = idsOf(c);
+  const pos = c.ids.indexOf(id);
   const to = pos + delta;
-  if (pos < 0 || to < 0 || to >= ids.length) return;
-  [ids[pos], ids[to]] = [ids[to], ids[pos]];
+  if (pos < 0 || to < 0 || to >= c.ids.length) return;
+  [c.ids[pos], c.ids[to]] = [c.ids[to], c.ids[pos]];
   save();
   render();
   const target = document.querySelector('[data-action="' + (delta < 0 ? "up" : "down") + '"][data-id="' + id + '"]');
   (target && !target.disabled ? target : document.querySelector('[data-action="' + (delta < 0 ? "down" : "up") + '"][data-id="' + id + '"]'))?.focus();
 }
 
+function switchLanguage(c, lang) {
+  const from = c.lang || "en";
+  if (from === lang) return;
+  const t = templates[c.type];
+  const text = l => (l === "el" ? t.el : t);
+  for (const field of ["subject", "title", "intro"]) {
+    if (c[field] === text(from)[field]) c[field] = text(lang)[field];
+  }
+  c.lang = lang;
+  save();
+  render();
+  refocus('[data-action="lang"][data-id="' + lang + '"]');
+}
+
 document.addEventListener("click", event => {
   const trigger = event.target.closest("button");
   if (!trigger) return;
   if (trigger.dataset.page) {
-    if (trigger.dataset.page === "catalog") { catalogCampaign = null; category = "All"; }
+    if (trigger.dataset.page === "catalog") { openCatalog(null); return; }
     go(trigger.dataset.page);
     return;
   }
   const { action, id } = trigger.dataset;
   switch (action) {
     case "go": go(id); break;
-    case "catalog":
-      catalogCampaign = page === "edit" ? active() : modal.open ? active() : null;
-      category = "All";
-      if (modal.open) modal.close();
-      go("catalog");
-      break;
+    case "catalog": openCatalog(page === "edit" || modal.open ? active() : null); break;
+    case "catalog-lang": catalogLang = id; render(); refocus('[data-action="catalog-lang"][data-id="' + id + '"]'); break;
     case "leave-catalog": go(returnPage === "catalog" ? "home" : returnPage); break;
     case "new": openDialog('<h2 id="modal-title">New campaign</h2><p>Pick a starting point. You can change everything after.</p><div class="templates">' + templateButtons() + '</div><div class="actions">' + button("Cancel", "close", "ghost") + '</div>'); break;
     case "create": {
       const item = campaign(Date.now(), id, "Draft", "Just now");
+      if (id === "weekly") item.ids = inStock().filter(p => p.qty > 0).map(p => p.id);
+      else item.ids = item.ids.filter(pid => getPlant(pid) && !getPlant(pid).archived);
       campaigns.unshift(item);
       save();
       if (modal.open) modal.close();
@@ -521,12 +767,20 @@ document.addEventListener("click", event => {
       document.querySelectorAll('[data-action="layout"]').forEach(el => el.setAttribute("aria-pressed", String(el.dataset.id === id)));
       refreshPreview();
       break;
+    case "lang": switchLanguage(active(), id); break;
+    case "dock-jump": {
+      const target = document.querySelector(trigger.dataset.mode === "edit" ? "#ed-left" : "#preview");
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      break;
+    }
     case "up": move(id, -1); break;
     case "down": move(id, 1); break;
     case "remove-plant": {
       const c = active();
-      const pos = c.ids.indexOf(id);
-      c.ids = c.ids.filter(item => item !== id);
+      const ids = idsOf(c);
+      const pos = ids.indexOf(id);
+      c.ids = ids.filter(item => item !== id);
       save();
       render();
       const next = c.ids[Math.min(pos, c.ids.length - 1)];
@@ -535,7 +789,7 @@ document.addEventListener("click", event => {
       break;
     }
     case "add-plant":
-      active().ids.push(id);
+      active().ids = [...idsOf(active()), id];
       save();
       render();
       refocus('[data-offer="priceCents"][data-id="' + id + '"]');
@@ -549,9 +803,40 @@ document.addEventListener("click", event => {
     case "show-requests": modal.close(); requestTab = "open"; go("requests"); break;
     case "reset": resetDialog(); break;
     case "reset-confirm":
-      try { localStorage.removeItem(campaignKey); localStorage.removeItem(requestKey); } catch {}
+      try { [campaignKey, requestKey, plantKey].forEach(key => localStorage.removeItem(key)); } catch {}
       location.reload();
       break;
+    case "plant-new": plantDialog(null); break;
+    case "plant-edit": plantDialog(id); break;
+    case "photo-clear": {
+      pendingPhoto = "";
+      modal.querySelector("#photo-prev").innerHTML = photo({}, "pf-img");
+      modal.querySelector("#photo-label").textContent = "Add photo";
+      trigger.hidden = true;
+      modal.querySelector('input[name="photo"]').value = "";
+      break;
+    }
+    case "plant-archive": {
+      const p = getPlant(id);
+      p.archived = true;
+      campaigns.filter(c => !isSent(c)).forEach(c => { c.ids = c.ids.filter(pid => pid !== id); });
+      savePlants();
+      save();
+      modal.close();
+      render();
+      refocus('[data-action="plant-restore"][data-id="' + id + '"]');
+      notify(p.name + " removed from stock and from draft campaigns.");
+      break;
+    }
+    case "plant-restore": {
+      const p = getPlant(id);
+      p.archived = false;
+      savePlants();
+      render();
+      refocus('[data-action="plant-edit"][data-id="' + id + '"]');
+      notify(p.name + " is back in stock.");
+      break;
+    }
     case "toggle-request": {
       const item = requests.find(entry => entry.id === id);
       if (!item) break;
@@ -576,9 +861,8 @@ function editPlantOffer(input) {
   const text = input.value.trim();
   let value = input.valueAsNumber;
   if (offer === "priceCents") {
-    const parts = /^(\d{1,7})(?:[.,](\d{1,2}))?$/.exec(text);
-    input.setCustomValidity(text && !parts ? "Enter a price like 4.20, or leave it empty to show “Ask for price”." : "");
-    value = parts ? Number(parts[1]) * 100 + Number((parts[2] || "").padEnd(2, "0")) : null;
+    value = parsePrice(text);
+    input.setCustomValidity(text && value === null ? "Enter a price like 4.20, or leave it empty to show “Ask for price”." : "");
   }
   if (!input.validity.valid) return;
   c.plantOffers ??= {};
@@ -597,17 +881,65 @@ document.addEventListener("input", event => {
     const g = groups[Number(el.value)];
     active().audience = g.name;
     save();
-    modal.querySelector("#send-btn").lastChild.textContent = "Send to " + g.count + " buyers";
+    modal.querySelector("#send-btn span").textContent = "Send to " + g.count + " buyers";
   }
   if (el.name === "plant" && el.form?.id === "request-form") {
     const source = page === "edit" ? active() : catalogCampaign;
-    const qty = el.form.elements.quantity;
-    qty.max = plantOffer(source, el.value).quantity;
+    el.form.elements.quantity.max = plantOffer(source, el.value).quantity;
   }
 });
 
+document.addEventListener("change", async event => {
+  const el = event.target;
+  if (el.name !== "photo" || el.form?.id !== "plant-form" || !el.files[0]) return;
+  const error = modal.querySelector("#plant-error");
+  const form = el.form;
+  try {
+    const result = await readPhoto(el.files[0]);
+    if (!modal.open || !form.isConnected) return;
+    pendingPhoto = result;
+    modal.querySelector("#photo-prev").innerHTML = '<img class="pf-img" src="' + pendingPhoto + '" alt="">';
+    modal.querySelector("#photo-label").textContent = "Change photo";
+    modal.querySelector('[data-action="photo-clear"]').hidden = false;
+    error.textContent = "";
+  } catch (problem) {
+    error.textContent = problem.message;
+  }
+});
+
+function submitPlant(form) {
+  const data = new FormData(form);
+  const error = form.querySelector("#plant-error");
+  const name = String(data.get("name")).trim();
+  const size = String(data.get("size")).trim();
+  const qtyText = String(data.get("qty") ?? "").trim();
+  const qty = qtyText ? Number(qtyText) : NaN;
+  const priceText = String(data.get("price")).trim();
+  const priceCents = priceText ? parsePrice(priceText) : null;
+  if (!name) { error.textContent = "Add the plant’s name."; form.elements.name.focus(); return; }
+  if (!size) { error.textContent = "Add the pot size, for example 2 L."; form.elements.size.focus(); return; }
+  if (!Number.isInteger(qty) || qty < 0 || qty > 99999) { error.textContent = "Pots ready must be a whole number from 0 to 99999."; form.elements.qty.focus(); return; }
+  if (priceText && priceCents === null) { error.textContent = "Enter the price like 4.20, or leave it empty."; form.elements.price.focus(); return; }
+  const fields = { name, el: String(data.get("el")).trim(), species: String(data.get("species")).trim(), category: data.get("category"), size, qty, priceCents };
+  let p = editingPlant ? getPlant(editingPlant) : null;
+  const before = p ? structuredClone(p) : null;
+  if (p) Object.assign(p, fields);
+  else { p = { id: "p" + Date.now(), ...fields, photo: "" }; plants.push(p); }
+  if (pendingPhoto !== undefined) { p.photo = pendingPhoto; delete p.credit; }
+  if (!savePlants()) {
+    if (before) Object.assign(p, before); else plants.pop();
+    error.textContent = "This browser has no room left for that photo. Try a smaller picture, or remove photos from other plants.";
+    return;
+  }
+  modal.close();
+  render();
+  refocus('[data-action="plant-edit"][data-id="' + p.id + '"]');
+  notify(editingPlant ? p.name + " saved." : p.name + " added to stock.");
+}
+
 document.addEventListener("submit", event => {
   const form = event.target;
+  if (form.id === "plant-form") { event.preventDefault(); submitPlant(form); return; }
   if (form.id === "send-form") {
     event.preventDefault();
     const c = active();
@@ -620,20 +952,21 @@ document.addEventListener("submit", event => {
   }
   if (form.id !== "request-form") return;
   event.preventDefault();
+  const T = copy[buyerLang()];
   const data = new FormData(form);
   const plant = getPlant(data.get("plant"));
   const buyer = String(data.get("buyer") || "").trim();
   const quantity = Number(data.get("quantity"));
   const max = Number(form.elements.quantity.max);
-  if (!buyer) { form.querySelector("#request-error").textContent = "Add your company name so Fytagora knows who to reply to."; return; }
-  if (!Number.isInteger(quantity) || quantity < 1 || quantity > max) { form.querySelector("#request-error").textContent = "Enter a whole number of pots between 1 and " + max + ", the amount ready this week."; return; }
+  if (!buyer) { form.querySelector("#request-error").textContent = T.errCompany; form.elements.buyer.focus(); return; }
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > max) { form.querySelector("#request-error").textContent = T.errQty(max); form.elements.quantity.focus(); return; }
   const from = page === "edit" ? active() : catalogCampaign;
-  requests.unshift({ id: String(Date.now()), buyer, plant: plant.id, quantity, date: data.get("date") || "", source: from?.title || "Weekly catalog", sourceId: from?.id ?? null, received: "today", handled: false });
+  requests.unshift({ id: String(Date.now()), buyer, plant: plant.id, quantity, date: data.get("date") || "", source: from?.title || "Buyer catalog", sourceId: from?.id ?? null, received: "today", handled: false });
   writeDemoList(requestKey, requests);
   if (page === "catalog") updateCount(); else render();
-  openDialog('<h2 id="modal-title">Request sent</h2><p>' + count.format(quantity) + ' × ' + safe(plant.name) + ' for ' + safe(buyer) + '. Fytagora will be in touch to confirm.</p>'
-    + '<p class="fine">In the studio, this request now waits for Eleni under Buyer requests.</p>'
-    + '<div class="actions">' + button("Keep browsing", "close", "ghost") + button("See it in the studio", "show-requests", "primary") + '</div>');
+  openDialog('<div lang="' + buyerLang() + '"><h2 id="modal-title">' + T.sentTitle + '</h2><p>' + T.sentBody(count.format(quantity), safe(plantName(plant, buyerLang())), safe(buyer)) + '</p></div>'
+    + '<p class="fine">Demo note: in the studio, this request now waits under Buyer requests.</p>'
+    + '<div class="actions">' + button(T.keep, "close", "ghost") + button("See it in the studio", "show-requests", "primary") + '</div>');
   refocus('[data-action="show-requests"]');
 });
 

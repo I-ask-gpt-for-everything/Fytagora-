@@ -4,29 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fytagora | Nursery Campaign Studio</title>
+<meta name="theme-color" content="#1d3529">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Young+Serif&display=swap">
 <link rel="stylesheet" href="./styles.css">
 <script src="./app.js" defer></script>
 </head>
 <body>
 <div class="shell">
 <aside class="rail">
- <div class="brand"><span class="brandmark" aria-hidden="true">f</span><div><div class="brandname">Fytagora</div><p class="small">Campaign studio</p></div></div>
+ <div class="brand">
+  <svg class="brandmark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20"/><path d="M12 29c3-9 8-15 17-18-1 9-6 15-15 17m-2 1 9-10" /></svg>
+  <div><div class="brandname">Fytagora</div><p class="brandsub">Campaign studio</p></div>
+ </div>
  <nav aria-label="Workspace">
-  <button class="nav" data-page="home"><span class="icon" aria-hidden="true">▦</span> Overview</button>
-  <button class="nav" data-page="campaigns"><span class="icon" aria-hidden="true">✉</span> Campaigns</button>
-  <button class="nav" data-page="catalog"><span class="icon" aria-hidden="true">▤</span> Weekly catalog</button>
-  <button class="nav" data-page="buyers"><span class="icon" aria-hidden="true">◇</span> Buyer groups</button>
-  <button class="nav" data-page="requests"><span class="icon" aria-hidden="true">▣</span> Buyer requests <span class="nav-count" id="request-count" hidden></span></button>
+  <button type="button" class="nav" data-page="home"><span class="icon" data-icon="home"></span>This week</button>
+  <button type="button" class="nav" data-page="campaigns"><span class="icon" data-icon="mail"></span>Campaigns</button>
+  <button type="button" class="nav" data-page="requests"><span class="icon" data-icon="inbox"></span>Buyer requests<span class="nav-count" id="request-count" hidden></span></button>
+  <button type="button" class="nav" data-page="buyers"><span class="icon" data-icon="users"></span>Buyer groups</button>
+  <button type="button" class="nav nav-out" data-page="catalog"><span class="icon" data-icon="eye"></span>Buyer catalog</button>
  </nav>
- <div class="railfoot"><div class="avatar" aria-hidden="true">EK</div><div><strong>Eleni K.</strong><p class="small">Nursery marketing</p></div></div>
+ <div class="railfoot">
+  <div class="who"><div class="avatar" aria-hidden="true">EK</div><div><strong>Eleni K.</strong><p>Nursery marketing</p></div></div>
+  <button type="button" class="reset" data-action="reset"><span class="icon" data-icon="reset"></span>Reset demo data</button>
+ </div>
 </aside>
 <main class="main">
- <header class="bar"><strong id="crumb">Overview</strong><div class="bar-right"><span class="demo">Demo workspace</span><button class="btn outline" data-action="new">+ New campaign</button></div></header>
+ <header class="bar"><span id="crumb">This week</span><div class="bar-right"><button type="button" class="btn ghost small bar-reset" data-action="reset">Reset demo</button><span class="demo">Demo workspace. Nothing is emailed.</span><button type="button" class="btn ghost" data-action="new"><span class="icon" data-icon="plus"></span>New campaign</button></div></header>
+ <div class="buyer-bar"><p><strong>Buyer view.</strong> This is the page a buyer opens from the email.</p><button type="button" class="btn light" data-action="leave-catalog"><span class="icon" data-icon="back"></span>Back to the studio</button></div>
  <div class="wrap" id="screen"></div>
 </main>
 </div>
 <dialog id="modal" aria-labelledby="modal-title"></dialog>
 <div role="status" class="notice" id="notice" hidden></div>
-
 </body>
 </html>

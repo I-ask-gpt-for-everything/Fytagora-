@@ -8,10 +8,12 @@ Open `public/index.html` in a browser. To preview it over HTTP, run `python -m h
 
 ## Try the demo
 
-1. Open **Review weekly catalog**. Change the headline, reorder a plant, and switch the email preview to mobile.
-2. Pick **Review send**, select a buyer group, and choose **Simulate send**. The campaign appears in the campaign list as **Demo sent**.
-3. Reopen that campaign and choose **View weekly catalog** in its email preview. Submit a sample request using **Request plants**.
-4. Open **Buyer requests**. Mark the request as handled, refresh the browser, and reopen the request if you want to try the flow again.
+The demo follows one weekly loop: prepare the catalog, send it, buyers ask for plants, and the nursery follows up.
+
+1. On **This week**, choose **Review and send**. Change the headline, set a price, reorder or remove a plant, and switch the preview to **Phone**.
+2. Choose **Review and send**, pick a buyer group, and send. Sending is simulated.
+3. In the confirmation, choose **Open it as a buyer**. Use **Request** on any plant and send the request.
+4. Choose **See it in the studio**, then **Mark handled**. **Reset demo data** at the bottom of the side bar restores the sample data.
 
 ## Put it on GitHub
 
